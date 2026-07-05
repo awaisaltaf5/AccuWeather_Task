@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<base target="_blank">
+</head>
+<body>
+    <!-- Dynamic Background Image -->
+    <div id="bg-image" class="bg-image"></div>
+    <div class="bg-overlay"></div>
+
+    <!-- ==================== SPLASH SCREEN ==================== -->
+    <div id="splash-screen" class="splash-screen">
+        <div class="splash-bg"></div>
+        <div class="splash-content">
+            <div class="splash-icon-wrap">
+                <img id="splash-icon" src="https://openweathermap.org/img/wn/10d@4x.png" alt="weather" class="splash-icon-img">
+            </div>
+            <h1 class="splash-title">AccuWeather</h1>
+            <p class="splash-subtitle">Real-time forecasts, anywhere</p>
+            <button id="get-start-btn" class="get-start-btn">
+                <span>Get Started</span>
+                <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+        <div class="splash-footer">
+            <p class="copyright">© 2026 Developed by Muhammad Awais Altaf</p>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN APP ==================== -->
+    <div id="main-app" class="main-app hidden">
+
+        <!-- Search Overlay -->
+        <div id="search-overlay" class="search-overlay hidden">
+            <div class="search-box">
+                <button id="close-search" class="close-search"><i class="fas fa-times"></i></button>
+                <h3>Search Location</h3>
+                <div class="search-input-wrapper">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="city-input" placeholder="Enter city name..." autocomplete="off">
+                    <button id="search-btn"><i class="fas fa-arrow-right"></i></button>
+                </div>
+                <div id="search-error" class="search-error hidden">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span>City not found. Please try again.</span>
+                </div>
+                <div id="search-loading" class="search-loading hidden">
+                    <div class="spinner"></div>
+                    <span>Searching...</span>
+                </div>
+                <div id="recent-searches" class="recent-searches">
+                    <h4>RECENT SEARCHES</h4>
+                    <div id="recent-list" class="recent-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Screen -->
+        <div id="loading-screen" class="loading-screen hidden">
+            <div class="loading-content">
+                <img src="https://openweathermap.org/img/wn/02d@4x.png" alt="loading" class="loading-weather-icon">
+                <p>Fetching weather data...</p>
+            </div>
+        </div>
+
+        <!-- Error Screen -->
+        <div id="error-screen" class="error-screen hidden">
+            <div class="error-content">
+                <img src="https://openweathermap.org/img/wn/50d@4x.png" alt="error" class="error-weather-icon">
+                <h3>Connection Error</h3>
+                <p id="error-message">Unable to fetch weather data.</p>
+                <button id="retry-btn" class="retry-btn">Try Again</button>
+            </div>
+        </div>
+
+        <!-- ==================== WEATHER CONTENT ==================== -->
+        <div id="weather-content" class="weather-content">
+
+            <!-- Top Bar -->
+            <div class="top-bar">
+                <button id="location-btn" class="icon-btn" title="Use my location">
+                    <i class="fas fa-location-arrow"></i>
+                </button>
+                <span id="current-day-name">Saturday</span>
+                <button id="search-toggle" class="icon-btn"><i class="fas fa-search"></i></button>
+            </div>
+
+            <!-- Main Weather Info (Left Side) -->
+            <div class="main-info">
+                <div class="weather-condition">
+                    <img id="condition-icon" src="https://openweathermap.org/img/wn/50d@4x.png" alt="condition">
+                    <span id="condition-text">Fog</span>
+                </div>
+                <div class="location-name">
+                    <span id="city-name">Khulna City</span>
+                </div>
+                <div class="main-temp">
+                    <span id="current-temp">28</span>
+                    <span class="degree">°C</span>
+                </div>
+                <button id="change-location" class="change-location-btn">
+                    <i class="fas fa-map-marker-alt"></i> Change Location
+                </button>
+            </div>
+
+            <!-- Side Details Panel (Right Side) -->
+            <div class="side-details">
+                <div class="detail-row">
+                    <div class="detail-icon"><i class="fas fa-tint"></i></div>
+                    <div class="detail-info">
+                        <span class="detail-label">Humidity</span>
+                        <span id="humidity" class="detail-value">50 %</span>
+                    </div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-icon"><i class="fas fa-tachometer-alt"></i></div>
+                    <div class="detail-info">
+                        <span class="detail-label">Air Pressure</span>
+                        <span id="pressure" class="detail-value">1009.5 hPa</span>
+                    </div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-icon"><i class="fas fa-cloud-rain"></i></div>
+                    <div class="detail-info">
+                        <span class="detail-label">Chance of Rain</span>
+                        <span id="rain-chance" class="detail-value">0%</span>
+                    </div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-icon"><i class="fas fa-wind"></i></div>
+                    <div class="detail-info">
+                        <span class="detail-label">Wind Speed</span>
+                        <span id="wind-speed" class="detail-value">1.4 km/h</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feels Like -->
+            <div class="feels-like">
+                <span>Feels like <span id="feels-like">30</span>°C</span>
+            </div>
+
+            <!-- Hourly Forecast Bar -->
+            <div class="hourly-bar">
+                <div class="hourly-scroll" id="hourly-container">
+                    <!-- Injected by JS -->
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer class="app-footer">
+                <p>© 2026 Developed by Muhammad Awais Altaf</p>
+            </footer>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
